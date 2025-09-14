@@ -4,9 +4,9 @@ test('create a todo and see it listed with user and priority', async ({ page }) 
   // Go to homepage
   await page.goto('/');
 
-  // Wait for users to load in the select (at least one real option)
+  // Wait for users to load in the select (ensure second option is present)
   const userSelect = page.getByTestId('user-select');
-  await expect(userSelect.locator('option')).toHaveCountGreaterThan(1);
+  await expect(userSelect.locator('option').nth(1)).toBeAttached();
 
   const title = `E2E Todo ${Date.now()}`;
 
@@ -24,4 +24,3 @@ test('create a todo and see it listed with user and priority', async ({ page }) 
   await expect(item).toBeVisible();
   await expect(item).toContainText('P2');
 });
-

@@ -23,10 +23,9 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
     },
     {
-      command: 'pnpm dev',
+      command: 'pnpm --filter web dev',
       port: 5173,
       reuseExistingServer: !process.env.CI,
     },
   ],
 });
-
